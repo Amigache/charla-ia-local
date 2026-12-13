@@ -16,6 +16,7 @@ Página web única que cumple dos funciones:
 | `logo-link-crop.png` | Logo de LinkedIn recortado al contenido (el que usa la página) |
 | `logo-link.png` | Logo original sin recortar (respaldo) |
 | `rapero-gpu.png` | Imagen del banner "¿Qué cotiza más: el oro o la VRAM?" (sección hardware) |
+| `qr-github.png` | QR al repositorio GitHub de la charla (pantalla completa, tecla Q) |
 
 ## Uso
 
@@ -25,13 +26,21 @@ En local: abrir `index.html` en cualquier navegador (doble clic). No requiere se
 Las fuentes y el visualizador 3D (three.js) se cargan de CDN: sin conexión la página
 funciona igual, solo se desactiva la vista 3D (avisa en su pie).
 
+En el temario hay un selector de versión: **Larga** (10 slides por parte, 60 en total) o
+**Corta** (5 por parte, 30 en total — la mitad, con portadas que funden título y gancho).
+Los botones **▶ Presentar** abren siempre la versión activa.
+
 ## Atajos del modo presentación
 
 Botón **▶ Presentar** en cada parte del temario:
 
-- `←` / `→` (o espacio, o swipe táctil): navegar slides
+- `←` / `→` (o espacio, o swipe táctil): navegar slides. **Navegación continua**: al final de una
+  parte, `→` salta a la primera slide de la siguiente y `←` vuelve a la última de la anterior
 - `F`: pantalla completa
-- `Q`: QR del ponente a pantalla completa (ideal para proyectores)
+- `Q`: QR a pantalla completa (ideal para proyectores): LinkedIn del ponente y repositorio GitHub
+  de la charla (`github.com/Amigache/charla-ia-local`). El mismo panel está disponible en la landing
+  con el botón de QR de la barra de navegación (junto al cambio de tema); se cierra con `Q`, `ESC`
+  o clic fuera
 - Botones flotantes **A− / 100% / A+** (lado derecho, entre la barra superior y el footer) o teclas `+` / `-`: aumentar / reducir el tamaño del contenido de las slides; clic en el porcentaje o tecla `0` lo restablece al 100%
 - Las slides se **auto-ajutan** a la pantalla: si el contenido supera la altura útil se escala
   automáticamente (mín. 70%); en pantallas muy pequeñas (móvil) lo que no quepa se desplaza con

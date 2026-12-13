@@ -567,6 +567,8 @@ footer{border-top:1px solid var(--border);padding:34px 0;background:var(--bg-sof
 .foot .brand{font-size:15px}
 .foot p{font-size:12.5px;color:var(--muted)}
 .foot .heart{color:var(--accent3)}
+.foot-link{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border);padding-bottom:1px;transition:color .2s,border-color .2s}
+.foot-link:hover{color:var(--accent2);border-color:var(--accent2)}
 
 /* ---------- modo presentación (slides) ---------- */
 .pres{
@@ -578,6 +580,7 @@ footer{border-top:1px solid var(--border);padding:34px 0;background:var(--bg-sof
 }
 .pres[hidden]{display:none}
 body.pres-open{overflow:hidden}
+body.qr-open{overflow:hidden}
 .pres-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .pres-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.4}
 .pres-bg .orb1{width:560px;height:560px;left:-160px;top:-160px;background:radial-gradient(circle,var(--accent1),transparent 65%);animation:drift1 18s ease-in-out infinite alternate}
@@ -636,24 +639,26 @@ body.pres-open{overflow:hidden}
   .pres-zoom{top:auto;bottom:78px;right:14px;transform:none;flex-direction:row;padding:6px 8px}
 }
 
-/* QR a pantalla completa (tecla Q) — pensado para proyectores */
+/* QR a pantalla completa (tecla Q en la presentación · botón del nav en la landing) */
 .pres-qr{
-  position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
+  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  padding:24px;
   background:var(--nav-bg);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   animation:slideIn .35s cubic-bezier(.16,1,.3,1);
 }
 .pres-qr[hidden]{display:none}
+.pres-qr-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
 .pres-qr-card{
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;
-  padding:40px 48px;border-radius:24px;border:1px solid var(--border-strong);background:var(--panel-strong);
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+  padding:30px 36px;border-radius:24px;border:1px solid var(--border-strong);background:var(--panel-strong);
 }
-.pres-qr-card img{width:min(52vmin,380px);height:auto;border-radius:14px;background:#fff;padding:14px}
+.pres-qr-card img{width:min(32vmin,240px);height:auto;border-radius:14px;background:#fff;padding:12px}
 .pres-qr-overline{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;color:var(--accent2)}
-.pres-qr-card h3{font-family:var(--font-display);font-size:clamp(24px,3.4vw,36px);font-weight:700;letter-spacing:-.02em}
-.pres-qr-card p{color:var(--muted);font-size:15px;max-width:420px}
-.pres-qr-url{font-family:var(--font-mono);font-size:13px;color:var(--accent2);letter-spacing:.05em}
-.pres-qr-hint{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);opacity:.7;margin-top:4px}
+.pres-qr-card h3{font-family:var(--font-display);font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.02em}
+.pres-qr-card p{color:var(--muted);font-size:14px;max-width:300px;line-height:1.55}
+.pres-qr-url{font-family:var(--font-mono);font-size:12.5px;color:var(--accent2);letter-spacing:.05em}
+.pres-qr-hint{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);opacity:.7}
 
 /* --- slides --- */
 /* margin:auto centra la slide cuando cabe y la deja alineada arriba
@@ -675,6 +680,16 @@ body.pres-open{overflow:hidden}
   font-size:clamp(26px,3.6vw,42px);line-height:1.12;margin-bottom:26px;
 }
 .slide .lead{font-size:clamp(15px,1.8vw,19px);max-width:680px}
+
+/* portada combinada (versión corta): título + gancho en un solo slide */
+.cover-lines{margin-top:clamp(18px,4vh,38px);display:flex;flex-direction:column;gap:8px}
+.cover-lines .big{
+  font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(19px,2.8vw,30px);line-height:1.25;
+  opacity:0;transform:translateY(12px);animation:liIn .5s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:calc(var(--i)*140ms + 250ms);
+}
+.pres.reduced .cover-lines .big{animation:none;opacity:1;transform:none}
 
 /* statement */
 .slide-statement{text-align:center}
@@ -788,6 +803,22 @@ body.pres-open{overflow:hidden}
 .tl-present{margin-top:12px}
 .tl-present:disabled{opacity:.45;cursor:not-allowed;transform:none !important;box-shadow:none !important}
 
+/* selector de versión de las presentaciones (larga / corta) */
+.deck-mode{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:-16px 0 44px}
+.deck-mode-label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mode-btn{
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;
+  padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--border);background:var(--panel);color:var(--muted);
+  transition:color .2s,border-color .2s,background .3s,box-shadow .3s;
+}
+.mode-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.mode-btn.active{
+  background:linear-gradient(100deg,var(--accent1),var(--accent2));
+  border-color:transparent;color:#fff;
+  box-shadow:0 6px 18px -8px var(--glow1);
+}
+
 /* ---------- reveal on scroll ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:none}
@@ -837,6 +868,9 @@ body.pres-open{overflow:hidden}
       <a href="#ponente">Ponente</a>
     </div>
     <div class="nav-actions">
+      <button class="icon-btn" id="navQrBtn" aria-label="Mostrar los QR del ponente y del repositorio" title="QRs: LinkedIn y GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h3v3h-3zM20.5 14.5v2M14.5 20.5h2M20.5 20.5h.01"/></svg>
+      </button>
       <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
@@ -942,6 +976,11 @@ body.pres-open{overflow:hidden}
       <div class="overline">02 · Contenido</div>
       <h2 class="title">Lo que vamos a ver</h2>
       <p class="lead">De cero a tu propio asistente en 60 minutos, con demos en vivo y código que puedes llevarte.</p>
+    </div>
+    <div class="deck-mode reveal" data-delay="1" role="group" aria-label="Versión de las presentaciones">
+      <span class="deck-mode-label">Presentación:</span>
+      <button class="mode-btn active" data-mode="larga" type="button" aria-pressed="true">Larga · 60 slides</button>
+      <button class="mode-btn" data-mode="corta" type="button" aria-pressed="false">Corta · 30 slides</button>
     </div>
     <div class="timeline">
       <div class="tl-item reveal"><div class="tl-num">PARTE 01</div><h3>El ecosistema de la IA local</h3><p>Qué es un modelo de lenguaje, de dónde sale y cómo el abierto Qwen4 está rompiendo lo que creías posible en tu equipo.</p><button class="btn btn-ghost btn-sm tl-present" data-present="ecosistema" type="button">▶ Presentar</button></div>
@@ -1121,6 +1160,7 @@ body.pres-open{overflow:hidden}
       IA<span class="grad-text">Local</span>
     </a>
     <p>Hecho con HTML, CSS y unas cuantas imágenes · <span class="heart">♥</span> por la IA abierta</p>
+    <p><a class="foot-link" href="https://github.com/Amigache/charla-ia-local" target="_blank" rel="noopener">Repositorio de la charla en GitHub ↗</a></p>
     <p>© 2026 · Todos los modelos reservados… o no</p>
   </div>
 </footer>
@@ -1153,23 +1193,34 @@ body.pres-open{overflow:hidden}
     <button class="icon-btn" id="presNext" aria-label="Slide siguiente" title="Siguiente (→)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
-    <button class="icon-btn" id="presQrBtn" aria-label="Mostrar el QR de LinkedIn (Q)" title="QR LinkedIn (Q)">
+    <button class="icon-btn" id="presQrBtn" aria-label="Mostrar los QR del ponente y del repositorio (Q)" title="QRs: LinkedIn y GitHub (Q)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h3v3h-3zM20.5 14.5v2M14.5 20.5h2M20.5 20.5h.01"/></svg>
     </button>
     <span class="pres-hint" aria-hidden="true">← → navegar · +/− tamaño · F pantalla completa · Q QR · ESC salir</span>
   </footer>
 
-  <!-- QR a pantalla completa para proyectores (tecla Q) -->
-  <div class="pres-qr" id="presQr" hidden role="dialog" aria-label="QR de LinkedIn del ponente">
+</div>
+
+<!-- QR a pantalla completa (tecla Q en la presentación · botón del nav en la landing):
+     LinkedIn del ponente + GitHub de la charla -->
+<div class="pres-qr" id="presQr" hidden role="dialog" aria-label="QR del LinkedIn del ponente y del repositorio de la charla">
+  <div class="pres-qr-cards">
     <div class="pres-qr-card">
       <div class="pres-qr-overline">CONECTAMOS</div>
       <img src="adobe-express-qr-code.png" alt="Código QR al LinkedIn de Héctor Narbona">
       <h3>¿Hablamos?</h3>
       <p>Escanea el código y conecta con Héctor Narbona en LinkedIn.</p>
       <div class="pres-qr-url">linkedin.com/in/hectornarbona</div>
-      <div class="pres-qr-hint">Q o ESC para volver</div>
+    </div>
+    <div class="pres-qr-card">
+      <div class="pres-qr-overline">LA CHARLA EN GITHUB</div>
+      <img src="qr-github.png" alt="Código QR al repositorio GitHub de la charla">
+      <h3>Llévate todo</h3>
+      <p>Repositorio público de la charla: demos, guía de instalación y prompts.</p>
+      <div class="pres-qr-url">github.com/Amigache/charla-ia-local</div>
     </div>
   </div>
+  <div class="pres-qr-hint">Q, ESC o clic fuera para volver</div>
 </div>
 
 <script>
@@ -2082,6 +2133,387 @@ const DECKS = {
 };
 
 /* ============================================================
+   Versión CORTA: 5 slides por parte (la mitad).
+   El slide de título se funde con el gancho (statement) en una
+   portada combinada; se conservan las slides más representativas.
+   ============================================================ */
+const DECKS_SHORT = {
+  ecosistema: {
+    part: 'PARTE 01',
+    title: 'El ecosistema de la IA local',
+    slides: [
+      { type:'cover',
+        title:'El ecosistema de la IA local',
+        sub:'Qué es un modelo de lenguaje, de dónde sale y qué puedes ejecutar en tu propio hardware.',
+        lines:[
+          {text:'Durante una década, la IA fue una suscripción.'},
+          {text:'Hoy es un archivo que descargas.', grad:true}
+        ]},
+
+      { type:'bullets',
+        title:'¿Qué es un modelo de lenguaje?',
+        items:[
+          'Un LLM predice el <b>siguiente fragmento (token)</b> de texto, una y otra vez.',
+          'Se entrena con cantidades masivas de texto: aprende patrones de lenguaje, código y conocimiento.',
+          'No busca en internet ni "piensa": <b>genera</b> distribuyendo probabilidades.',
+          'En local, esos pesos viven en <b>tu disco</b> y se ejecutan en <b>tu CPU/GPU</b>.'
+        ]},
+
+      { type:'bullets',
+        title:'La nueva ola: Qwen4, Strata y Basalt',
+        items:[
+          'El revuelo del momento: <b>Qwen4-35B-A3B</b> (Alibaba, dic 2026, Apache 2.0): un <b>MoE</b> (mezcla de expertos) de <b>35B</b> que solo activa <b>~3B por token</b>. Multimodal (texto, imagen y vídeo), con <b>1M de contexto</b>… y cabe en una sola GPU.',
+          '<b>Strata</b> reparte los expertos entre GPU, RAM y SSD: tu gráfica guarda los "calientes" y la CPU calcula el resto en paralelo. Corre en NVIDIA, AMD, Intel Arc y Apple Silicon.',
+          '<b>Basalt</b> (fork de Strata) lleva la velocidad al extremo en GPUs <b>Blackwell</b> (RTX 50): decodificación especulativa, JSON blindado y visión bajo demanda.',
+          'Ambos hablan <b>APIs OpenAI y Anthropic en localhost</b>: Claude Code, Codex u OpenCode se conectan sin cambiar de app.'
+        ]},
+
+      { type:'table',
+        title:'Velocidades reales: el caso Qwen4',
+        head:['En una GPU de 16 GB + 64 GB de RAM','Decode','Con Qwen4-35B-A3B'],
+        rows:[
+          ['llama.cpp (a pelo)','~35-60 tok/s','Q4 con expertos repartidos en RAM · 5060 Ti llega a ~80 afinando'],
+          ['Strata con MTP','~67-115 tok/s','RTX 5060 Ti: ~112 medido · RX 7800 XT: ~67-76'],
+          ['Forks con especulación','~165-175 tok/s','PolyStrata 166 · Ferrite 172 (5060 Ti, con drafter)']
+        ],
+        note:'Cifras de la comunidad (dic 2026) en configs reales: cambian con la cuantización, el contexto y la RAM. Más VRAM = más expertos calientes: una 3090 (24 GB + 64 GB) ronda 118-277 tok/s. A 60 tok/s, una respuesta de 500 tokens tarda ~8 s: más rápido de lo que lees.' },
+
+      { type:'summary',
+        title:'Lo que hay que recordar',
+        points:[
+          'Un LLM predice el siguiente token; en local, <b>tus pesos y tu hardware</b>.',
+          'El ecosistema vuela: <b>Qwen4</b> abierto + <b>Strata y Basalt</b> llevan modelos MoE de clase servidor a tu PC con velocidades sorprendentes.',
+          'Tu hardware marca el límite… y <b>casi todo es posible</b>.'
+        ],
+        next:'PARTE 02 · Herramientas: de Ollama a Strata y Basalt'}
+    ]
+  },
+
+  herramientas: {
+    part: 'PARTE 02',
+    title: 'Herramientas: de Ollama a Strata y Basalt',
+    slides: [
+      { type:'cover',
+        title:'Herramientas: de Ollama a Strata y Basalt',
+        sub:'Instalación, gestión de modelos y tu primera conversación con menos de cinco comandos.',
+        lines:[
+          {text:'No hace falta ser ingeniero.'},
+          {text:'De la instalación al primer token: menos de cinco comandos.', grad:true}
+        ]},
+
+      { type:'cols',
+        title:'Tres formas de empezar',
+        cols:[
+          { h:'CLI directa', sub:'Ollama', items:[
+            'Instalador para Win, macOS y Linux',
+            'Descargar y conversar en dos comandos',
+            'Todo desde la terminal: ideal para automatizar'
+          ]},
+          { h:'Interfaz visual', sub:'LM Studio', items:[
+            'Catálogo de modelos con un clic',
+            'Chat integrado con ajustes visuales',
+            'La opción más cómoda para empezar'
+          ]},
+          { h:'Control máximo', sub:'llama.cpp', items:[
+            'Binarios y parámetros finos a mano',
+            'La base sobre la que descansa el ecosistema',
+            'Para exprimir cada vatio de tu hardware'
+          ]}
+        ]},
+
+      { type:'table',
+        title:'¿Cuál elijo?',
+        head:['Herramienta','Ideal para','Curva'],
+        rows:[
+          ['Ollama','Empezar hoy desde la terminal','muy baja'],
+          ['LM Studio','Prefieres interfaz gráfica y clics','nula'],
+          ['llama.cpp','Control fino y máxima compatibilidad','media'],
+          ['Strata','MoE grandes repartiendo GPU + RAM + SSD','baja'],
+          ['Basalt','RTX 50 y velocidad al máximo','baja']
+        ],
+        note:'Todas comparten el mismo formato de modelo (GGUF) o APIs compatibles: cambiar de herramienta no te obliga a cambiar de modelo ni de prompts.' },
+
+      { type:'code',
+        title:'La nueva ola en dos comandos',
+        lines:[
+          {t:'dim', s:'# Qwen4-35B-A3B · MoE de 35B · solo ~3B activos por token'},
+          {t:'cmd', s:'$ strata pull qwen4-35b-a3b'},
+          {t:'ok',  s:'✓ descargado · expertos calientes a tu VRAM, el resto repartido'},
+          {t:'cmd', s:'$ strata serve'},
+          {t:'ok',  s:'✓ API en http://localhost:8080 · OpenAI y Anthropic'},
+          {t:'dim', s:'  ▸ decode: ~120 tok/s en una 5060 Ti · 417 en una 5090'}
+        ]},
+
+      { type:'summary',
+        title:'Lo que hay que recordar',
+        points:[
+          'Elige tu herramienta según tu estilo: <b>CLI, interfaz visual o control fino</b>.',
+          'De la instalación a la primera conversación: <b>menos de cinco comandos</b>.',
+          '<b>Strata y Basalt</b> llevan los MoE grandes a tu máquina con APIs locales compatibles.'
+        ],
+        next:'PARTE 03 · Modelos, cuantización y VRAM'}
+    ]
+  },
+
+  modelos: {
+    part: 'PARTE 03',
+    title: 'Modelos, cuantización y VRAM',
+    slides: [
+      { type:'cover',
+        title:'Modelos, cuantización y VRAM',
+        sub:'GGUF, cuantización Q4/Q8, contextos y cómo saber si tu GPU se traga ese modelo.',
+        lines:[
+          {text:'No necesitas la mejor GPU del mundo.'},
+          {text:'Necesitas saber qué modelo le sienta bien a la que tienes.', grad:true}
+        ]},
+
+      { type:'table',
+        title:'Memoria por parámetro',
+        head:['Formato','Por peso','Modelo 8B','Modelo 70B'],
+        rows:[
+          ['FP16 (original)','2 bytes','16 GB','140 GB'],
+          ['Q8_0','1 byte','8 GB','70 GB'],
+          ['Q4_K_M','~0.6 bytes','4.8 GB','~40 GB']
+        ],
+        note:'Ese 4,8 GB del modelo del hero no fue casualidad: Q4_K_M es el punto dulce entre calidad y memoria.' },
+
+      { type:'table',
+        title:'Guía de decisión rápida',
+        head:['Tu equipo','Modelo en Q4','Qué esperar'],
+        rows:[
+          ['8-16 GB RAM · sin GPU','1-3B','chat básico y resúmenes'],
+          ['8 GB VRAM','7-8B','asistente personal y código ligero'],
+          ['12 GB VRAM','13-14B','RAG y contextos de 16-32K'],
+          ['16 GB VRAM','30-32B','agentes y contexto largo'],
+          ['24 GB VRAM','30B en Q4 · 70B con offload','casi todo, sin sudar'],
+          ['32 GB VRAM','70B en Q4 con offload leve','holgura para contexto largo']
+        ],
+        note:'Regla del 70%: los pesos deberían ocupar ~70% de tu VRAM y el resto dejarlo para el contexto (KV cache). ¿GPU modesta con 32-64 GB de RAM? Strata reparte los MoE entre VRAM, RAM y SSD.' },
+
+      { type:'cols',
+        title:'¿Q4, Q8 o FP16?',
+        cols:[
+          { h:'Q4_K_M', sub:'el punto dulce', items:[
+            'Calidad casi idéntica al original',
+            'La mitad de memoria que FP16',
+            'La opción por defecto para chat y código'
+          ]},
+          { h:'Q8_0', sub:'fidelidad práctica', items:[
+            'Impráctico de distinguir del original',
+            'Úsalo si la VRAM sobra',
+            'Ideal para evaluación y fine-tuning'
+          ]},
+          { h:'Q2–Q3', sub:'supervivencia', items:[
+            'Último recurso para forzar un modelo grande',
+            'La calidad cae y se nota',
+            'A menudo es mejor un modelo más pequeño'
+          ]}
+        ]},
+
+      { type:'summary',
+        title:'Lo que hay que recordar',
+        points:[
+          'Un modelo son <b>pesos + contexto</b>: los dos deben caber en tu VRAM (o en tu RAM).',
+          '<b>Q4_K_M</b> es el punto dulce: casi toda la calidad, la mitad de memoria.',
+          'Tu VRAM marca el techo… pero el <b>offload y Strata</b> lo elevan.'
+        ],
+        next:'PARTE 04 · RAG: tus documentos, tus respuestas'}
+    ]
+  },
+
+  rag: {
+    part: 'PARTE 04',
+    title: 'RAG: tus documentos, tus respuestas',
+    slides: [
+      { type:'cover',
+        title:'RAG: tus documentos, tus respuestas',
+        sub:'Indexa tus PDFs y notas y pregúntale a la IA por ellos, sin enviar nada a ningún sitio.',
+        lines:[
+          {text:'La IA no conoce tus documentos.'},
+          {text:'RAG se lo explica — sin que salgan de tu máquina.', grad:true}
+        ]},
+
+      { type:'cols',
+        title:'RAG en 3 pasos',
+        cols:[
+          { h:'1 · Indexar', sub:'una sola vez', items:[
+            'Tus documentos se trocean en fragmentos',
+            'Cada fragmento se convierte en un vector (embedding)',
+            'Todo se guarda en una base de datos local'
+          ]},
+          { h:'2 · Recuperar', sub:'en cada pregunta', items:[
+            'Tu pregunta también se convierte en vector',
+            'Se buscan los fragmentos más parecidos',
+            'Solo entran en juego los mejores'
+          ]},
+          { h:'3 · Generar', sub:'la respuesta', items:[
+            'El modelo recibe tu pregunta + los fragmentos',
+            'Responde apoyándose en tus documentos',
+            'Todo ocurre en tu máquina'
+          ]}
+        ]},
+
+      { type:'code',
+        title:'De PDF a respuesta',
+        lines:[
+          {t:'dim', s:'# un flujo típico con herramientas locales'},
+          {t:'cmd', s:'$ rag indexar ./contratos/'},
+          {t:'ok',  s:'✓ 142 fragmentos · 3 PDFs · índice vectorial local'},
+          {t:'cmd', s:'$ rag preguntar "¿plazo de garantía?"'},
+          {t:'out', s:'› "90 días desde la entrega" · contrato_v3.pdf, cláusula 4.1'},
+          {t:'dim', s:'  ▸ cero documentos enviados a ningún servidor'}
+        ]},
+
+      { type:'table',
+        title:'Herramientas listas para usar',
+        head:['Herramienta','Qué es','Ideal para'],
+        rows:[
+          ['Open WebUI','Chat web con RAG integrado','Subir PDFs y preguntar sin código'],
+          ['AnythingLLM','Espacios de trabajo por proyecto','Organizar documentos por temas'],
+          ['LanceDB · Chroma','Bases vectoriales locales','Pipeline propio a medida'],
+          ['nomic-embed-text','Embeddings vía Ollama','La capa vectorial del pipeline']
+        ],
+        note:'Todas las piezas corren en local: tus documentos nunca salen del equipo.' },
+
+      { type:'summary',
+        title:'Lo que hay que recordar',
+        points:[
+          'RAG = <b>recuperar + generar</b>: trocear, vectorizar, buscar y responder con fuentes.',
+          'Se monta en horas con <b>herramientas locales</b> o un script de unas líneas.',
+          'Tus documentos nunca salen de tu máquina: <b>privacidad intacta</b>.'
+        ],
+        next:'PARTE 05 · Agentes y automatización local'}
+    ]
+  },
+
+  agentes: {
+    part: 'PARTE 05',
+    title: 'Agentes y automatización local',
+    slides: [
+      { type:'cover',
+        title:'Agentes y automatización local',
+        sub:'Herramientas, function calling y flujos que trabajan solos en tu máquina.',
+        lines:[
+          {text:'Un chat responde preguntas.'},
+          {text:'Un agente completa tareas — en tu máquina.', grad:true}
+        ]},
+
+      { type:'cols',
+        title:'El bucle del agente',
+        cols:[
+          { h:'1 · Pensar', sub:'el modelo decide', items:[
+            'Lee tu objetivo y el contexto',
+            'Elige la siguiente acción',
+            'Selecciona herramienta y parámetros'
+          ]},
+          { h:'2 · Actuar', sub:'ejecuta', items:[
+            'Llama a la herramienta: shell, ficheros, red…',
+            'Tu código ejecuta y devuelve el resultado'
+          ]},
+          { h:'3 · Observar', sub:'y repite', items:[
+            'Evalúa si el objetivo está cumplido',
+            '¿Falta algo? Vuelve a pensar',
+            'Si no: cierra con el resultado'
+          ]}
+        ]},
+
+      { type:'bullets',
+        title:'Function calling, en corto',
+        items:[
+          'Le describes tus herramientas en JSON: nombre, parámetros y para qué sirven.',
+          'El modelo responde con <b>llamadas estructuradas</b>: qué herramienta y con qué argumentos.',
+          'Tu código las ejecuta y devuelve el resultado al modelo.',
+          'Todo runtime con API compatible con OpenAI lo soporta: Ollama, Strata, Basalt…'
+        ],
+        note:'Basalt lleva esto al extremo con su <b>JSON blindado</b>: llamadas estructuradas sin sorpresas, justo lo que un agente necesita.'},
+
+      { type:'code',
+        title:'Un agente en acción',
+        lines:[
+          {t:'cmd', s:'$ agente "ordena mis descargas por tipo"'},
+          {t:'out', s:'› paso 1 · listar ~/Downloads → 42 ficheros'},
+          {t:'out', s:'› paso 2 · agrupar por extensión y mover'},
+          {t:'ok', s:'✓ 12 PDFs · 18 imágenes · 7 ZIPs · todo en su carpeta'},
+          {t:'dim', s:'  ▸ 2 herramientas · 3 pasos · 0 datos fuera de tu PC'}
+        ]},
+
+      { type:'summary',
+        title:'Lo que hay que recordar',
+        points:[
+          'Un agente <b>piensa, actúa y observa</b> hasta completar tu objetivo.',
+          'El <b>function calling</b> convierte tu modelo en el cerebro de tus herramientas.',
+          'Seguro si le das <b>permisos explícitos</b>: todo ocurre y queda en tu máquina.'
+        ],
+        next:'PARTE 06 · Cierre: resumen, consejos y próximos pasos'}
+    ]
+  },
+
+  cierre: {
+    part: 'PARTE 06',
+    title: 'Cierre: resumen, consejos y próximos pasos',
+    slides: [
+      { type:'cover',
+        title:'Cierre: resumen, consejos y próximos pasos',
+        sub:'Todo lo visto en un solo lugar, consejos prácticos y un plan para cuando salgas.',
+        lines:[
+          {text:'Ya conoces el porqué y el cómo.'},
+          {text:'La IA del futuro corre en tu máquina.', grad:true}
+        ]},
+
+      { type:'table',
+        title:'Todo lo que hemos visto',
+        head:['Parte','Lo que nos llevamos'],
+        rows:[
+          ['01 · Ecosistema','Un LLM es un archivo que descargas; Qwen4 abierto + Strata y Basalt traen MoE de clase servidor a tu PC'],
+          ['02 · Herramientas','De Ollama a la nueva ola: menos de cinco comandos para empezar'],
+          ['03 · Modelos y VRAM','Pesos + contexto deben caber; Q4_K_M es el punto dulce'],
+          ['04 · RAG','Tus documentos como fuente de respuestas, sin salir de tu máquina'],
+          ['05 · Agentes','Herramientas + function calling = flujos que trabajan solos']
+        ],
+        note:'Cinco partes, una idea: IA que posees, no IA que alquilas.' },
+
+      { type:'bullets',
+        title:'Errores comunes (y cómo evitarlos)',
+        items:[
+          '<b>Comprar GPU antes de probar</b>: a menudo lo que ya tienes basta.',
+          '<b>Irs directo a FP16</b>: empieza en Q4_K_M y sube solo si hace falta.',
+          '<b>Esperar que el modelo conozca tus docs</b>: para eso está RAG, no el modelo.',
+          '<b>Darle todos los permisos a un agente</b>: modo solo-lectura primero, abre despacio.'
+        ]},
+
+      { type:'cols',
+        title:'Tu kit de arranque',
+        cols:[
+          { h:'Este fin de semana', sub:'primeros pasos', items:[
+            'Un runtime instalado y un modelo descargado',
+            'Una primera conversación (y un primer prompt)',
+            'Tu hardware medido: VRAM y RAM'
+          ]},
+          { h:'Este mes', sub:'hazlo tuyo', items:[
+            'RAG con tus documentos',
+            'Un agente para una tarea repetitiva',
+            'Tus prompts y configs propios'
+          ]},
+          { h:'A continuación', sub:'el ecosistema vuela', items:[
+            'Prueba modelos nuevos según salgan',
+            'Comparte lo que construyas',
+            'Ayuda al siguiente que empiece'
+          ]}
+        ]},
+
+      { type:'summary',
+        title:'Lo último que hay que recordar',
+        points:[
+          'La IA local no es el futuro: <b>ya está aquí</b>, corriendo en tu hardware.',
+          'Empieza pequeño y construye: <b>runtime → modelo → RAG → agente</b>.',
+          'Tus datos, tu coste, tus reglas.'
+        ],
+        next:'Demo en vivo + Q&A · preguntas por ahí'}
+    ]
+  }
+};
+
+/* ============================================================
    Controlador de presentación
    ============================================================ */
 const pres = document.getElementById('presentation');
@@ -2089,13 +2521,16 @@ const stage = document.getElementById('presStage');
 const bar = document.getElementById('presBar');
 const counter = document.getElementById('presCounter');
 const partLabel = document.getElementById('presPart');
-const P = { deck:null, idx:0, open:false, lastFocus:null };
+const P = { deck:null, key:null, idx:0, open:false, lastFocus:null };
 const qrOverlay = document.getElementById('presQr');
 let qrOpen = false;
 function toggleQr(force){
   qrOpen = (force !== undefined) ? force : !qrOpen;
   qrOverlay.hidden = !qrOpen;
+  document.body.classList.toggle('qr-open', qrOpen);
 }
+/* clic en el fondo (fuera de las tarjetas) para cerrar */
+qrOverlay.addEventListener('click', e=>{ if(e.target === qrOverlay) toggleQr(false); });
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -2107,6 +2542,15 @@ function renderSlide(){
       <div class="overline">${esc(P.deck.part)}</div>
       <h1>${esc(s.title)}</h1>
       <p class="lead">${esc(s.sub)}</p>
+    </div>`;
+  } else if(s.type==='cover'){
+    html = `<div class="slide slide-title">
+      <div class="overline">${esc(P.deck.part)}</div>
+      <h1>${esc(s.title)}</h1>
+      <p class="lead">${esc(s.sub)}</p>
+      <div class="cover-lines">` +
+      s.lines.map((l,i)=>`<p class="big${l.grad?' grad-text':''}" style="--i:${i}">${esc(l.text)}</p>`).join('') +
+    `</div>
     </div>`;
   } else if(s.type==='statement'){
     html = `<div class="slide slide-statement">` +
@@ -2188,9 +2632,9 @@ function fitSlide(){
 }
 
 function openPresentation(key){
-  const deck = DECKS[key];
+  const deck = activeDecks()[key];
   if(!deck) return;
-  P.deck = deck; P.idx = 0; P.open = true;
+  P.deck = deck; P.key = key; P.idx = 0; P.open = true;
   P.lastFocus = document.activeElement;
   toggleQr(false);
   pres.hidden = false;
@@ -2207,8 +2651,26 @@ function closePresentation(){
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
   if(P.lastFocus && P.lastFocus.focus) P.lastFocus.focus();
 }
-function next(){ if(P.idx < P.deck.slides.length-1){ P.idx++; renderSlide(); } }
-function prev(){ if(P.idx > 0){ P.idx--; renderSlide(); } }
+/* navegación continua: al final de una parte, la flecha avanza a la primera
+   slide de la siguiente (y ← retrocede a la última de la anterior) */
+const DECK_ORDER = ['ecosistema','herramientas','modelos','rag','agentes','cierre'];
+function deckOrder(){ return DECK_ORDER.filter(k => activeDecks()[k]); }
+function next(){
+  if(P.idx < P.deck.slides.length-1){ P.idx++; renderSlide(); return; }
+  const order = deckOrder();
+  const i = order.indexOf(P.key);
+  if(i > -1 && i < order.length-1){
+    P.key = order[i+1]; P.deck = activeDecks()[P.key]; P.idx = 0; renderSlide();
+  }
+}
+function prev(){
+  if(P.idx > 0){ P.idx--; renderSlide(); return; }
+  const order = deckOrder();
+  const i = order.indexOf(P.key);
+  if(i > 0){
+    P.key = order[i-1]; P.deck = activeDecks()[P.key]; P.idx = P.deck.slides.length-1; renderSlide();
+  }
+}
 function toggleFullscreen(){
   if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
   else pres.requestFullscreen().catch(()=>{});
@@ -2218,11 +2680,26 @@ function toggleFullscreen(){
 document.querySelectorAll('[data-present]').forEach(btn=>{
   btn.addEventListener('click', ()=>openPresentation(btn.dataset.present));
 });
+
+/* selector de versión (larga / corta): los botones ▶ Presentar abren el deck activo */
+let deckMode = 'larga';
+function activeDecks(){ return deckMode === 'corta' ? DECKS_SHORT : DECKS; }
+function setDeckMode(mode){
+  if(mode !== 'larga' && mode !== 'corta') return;
+  deckMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b=>{
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click', ()=>setDeckMode(b.dataset.mode)));
 /* controles del overlay */
 document.getElementById('presClose').addEventListener('click', closePresentation);
 document.getElementById('presNext').addEventListener('click', next);
 document.getElementById('presPrev').addEventListener('click', prev);
 document.getElementById('presQrBtn').addEventListener('click', ()=>toggleQr());
+document.getElementById('navQrBtn').addEventListener('click', ()=>toggleQr(true));
 
 /* tamaño del contenido de las slides (botones flotantes y teclas + / − / 0) */
 const ZOOM = { min:0.7, max:1.5, step:0.1 };
@@ -2249,7 +2726,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(P.
 
 /* teclado */
 document.addEventListener('keydown', e=>{
-  if(!P.open) return;
+  if(!P.open && !qrOpen) return;
   if(qrOpen && e.key!=='q' && e.key!=='Q' && e.key!=='Escape') return;
   switch(e.key){
     case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
@@ -2291,8 +2768,9 @@ window.__pres={
   showQr:()=>toggleQr(true),
   hideQr:()=>toggleQr(false),
   zoom:zoomBy, zoomReset, zoomLevel:()=>zoom,
-  state:()=>({open:P.open, deck:P.deck?P.deck.title:null, idx:P.idx, total:P.deck?P.deck.slides.length:0, zoom}),
-  decks:Object.keys(DECKS)
+  state:()=>({open:P.open, deck:P.deck?P.deck.title:null, key:P.key, idx:P.idx, total:P.deck?P.deck.slides.length:0, zoom, mode:deckMode}),
+  get decks(){ return Object.keys(activeDecks()); },
+  setMode:setDeckMode, mode:()=>deckMode
 };
 })();
 </script>
