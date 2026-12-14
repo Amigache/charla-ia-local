@@ -206,16 +206,6 @@ nav{
 .hero-inner > div{min-width:0} /* permite contraer el grid item por debajo de su min-content (evita desbordes en móvil) */
 @media(max-width:940px){.hero-inner{grid-template-columns:1fr;gap:44px}}
 
-.pill{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;
-  padding:8px 16px;border-radius:999px;
-  border:1px solid var(--border-strong);background:var(--panel);
-  color:var(--muted);margin-bottom:26px;
-}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
-
 h1.hero-title{
   font-family:var(--font-display);font-weight:700;
   font-size:clamp(38px,6.4vw,68px);
@@ -542,24 +532,6 @@ h1.hero-title{
   .sp-connect{justify-content:center}
   .sp-li-btn{margin-left:0}
 }
-
-/* CTA final */
-#cta{text-align:center;position:relative;overflow:hidden}
-#cta .orb{opacity:.4}
-.cta-box{
-  position:relative;z-index:2;border-radius:26px;padding:70px 40px;
-  border:1px solid var(--border-strong);
-  background:linear-gradient(160deg,var(--glow1),transparent 40%),linear-gradient(340deg,var(--glow2),transparent 45%),var(--panel-strong);
-  transition:background .45s;
-}
-.cta-box h2{font-family:var(--font-display);font-size:clamp(28px,4.6vw,46px);font-weight:700;letter-spacing:-.025em;margin-bottom:14px}
-.cta-box p{color:var(--muted);max-width:520px;margin:0 auto 32px}
-.cta-meta{margin-top:26px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);letter-spacing:.08em}
-.cta-connect{display:inline-flex;align-items:center;gap:18px;text-align:left;border:1px dashed var(--border-strong);border-radius:16px;padding:16px 22px}
-.cta-qr{width:110px;height:110px;border-radius:10px;background:#fff;padding:7px;flex:none}
-.cta-connect-txt{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted);max-width:300px}
-.cta-connect-txt b{font-family:var(--font-display);font-size:16px;color:var(--text)}
-@media(max-width:600px){.cta-connect{flex-direction:column;text-align:center}}
 
 /* footer */
 footer{border-top:1px solid var(--border);padding:34px 0;background:var(--bg-soft);transition:background .45s}
@@ -895,7 +867,6 @@ body.qr-open{overflow:hidden}
 
   <div class="wrap hero-inner">
     <div>
-      <div class="pill reveal"><span class="dot"></span> CHARLA PRESENCIAL · PLAZAS LIMITADAS</div>
       <h1 class="hero-title reveal" data-delay="1">La IA del futuro<br>corre en <span class="grad-text">tu máquina</span></h1>
       <p class="hero-sub reveal" data-delay="2">Una sesión práctica sobre inteligencia artificial local: ejecuta modelos de lenguaje en tu propio hardware, sin nube, sin tokens y sin ceder tus datos.</p>
       <div class="hero-ctas reveal" data-delay="3">
@@ -1133,25 +1104,6 @@ body.qr-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ═══════════════ CTA FINAL ═══════════════ -->
-<section class="section" id="cta">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="orb orb2" style="left:10%;right:auto;top:10%"></div>
-    <div class="orb orb3" style="left:auto;right:5%;bottom:-140px"></div>
-  </div>
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <h2>Tu IA. <span class="grad-text">Tu hardware.</span> Tu casa.</h2>
-      <p>Nos vemos en la charla presencial: demos en vivo, código para llevarte a casa y recursos para seguir por tu cuenta.</p>
-      <div class="cta-connect">
-        <img class="cta-qr" src="adobe-express-qr-code.png" alt="Código QR al LinkedIn de Héctor Narbona">
-        <div class="cta-connect-txt"><b>¿Hablamos?</b><span>Escanea el QR y conectamos en LinkedIn.</span></div>
-      </div>
-      <div class="cta-meta">JUEVES · 19:00 CET · PRESENCIAL · ENTRADA LIBRE</div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
   <div class="wrap foot">
@@ -1335,10 +1287,11 @@ document.querySelectorAll('.card').forEach(card => {
 
 /* ---------- terminal con efecto typing ---------- */
 const termLines = [
-  {t:'cmd',  s:'$ ollama pull llama4:8b'},
-  {t:'ok',   s:'✓ descargado · 4.8 GB · Q4_K_M'},
+  {t:'cmd',  s:'$ strata pull qwen4-35b-a3b'},
+  {t:'ok',   s:'✓ descargado · MoE 35B · solo ~3B activos por token'},
   {t:'dim',  s:'  ▸ GPU: NVIDIA RTX · 100% local'},
-  {t:'cmd',  s:'$ ollama run llama4:8b'},
+  {t:'cmd',  s:'$ strata serve'},
+  {t:'ok',   s:'✓ API en http://localhost:8080 · OpenAI y Anthropic'},
   {t:'out',  s:'› ¿Qué puedes hacer sin internet?'},
   {t:'ok',   s:'✓ Todo. Tuyo. Sin nube. Sin tokens.'},
   {t:'dim',  s:'  ▸ latencia: 42 ms · coste: 0.00 €'},
@@ -1482,14 +1435,14 @@ const DECKS = {
 
       { type:'statement',
         lines:[
-          {text:'Durante una década, la IA fue una suscripción.'},
+          {text:'Durante mucho tiempo, la IA fue una suscripción.'},
           {text:'Hoy es un archivo que descargas.', grad:true}
         ]},
 
       { type:'bullets',
         title:'¿Qué es un modelo de lenguaje?',
         items:[
-          'Un LLM predice el <b>siguiente fragmento (token)</b> de texto, una y otra vez.',
+          'Un <b>LLM</b> (Large Language Model) predice el <b>siguiente fragmento (token)</b> de texto, una y otra vez.',
           'Se entrena con cantidades masivas de texto: aprende patrones de lenguaje, código y conocimiento.',
           'No busca en internet ni "piensa": <b>genera</b> distribuyendo probabilidades.',
           'En local, esos pesos viven en <b>tu disco</b> y se ejecutan en <b>tu CPU/GPU</b>.'
@@ -1540,7 +1493,7 @@ const DECKS = {
         head:['En una GPU de 16 GB + 64 GB de RAM','Decode','Con Qwen4-35B-A3B'],
         rows:[
           ['llama.cpp (a pelo)','~35-60 tok/s','Q4 con expertos repartidos en RAM · 5060 Ti llega a ~80 afinando'],
-          ['Strata con MTP','~67-115 tok/s','RTX 5060 Ti: ~112 medido · RX 7800 XT: ~67-76'],
+          ['Strata con MTP (predicción multi-token)','~67-115 tok/s','RTX 5060 Ti: ~112 medido · RX 7800 XT: ~67-76'],
           ['Forks con especulación','~165-175 tok/s','PolyStrata 166 · Ferrite 172 (5060 Ti, con drafter)']
         ],
         note:'Cifras de la comunidad (dic 2026) en configs reales: cambian con la cuantización, el contexto y la RAM. Más VRAM = más expertos calientes: una 3090 (24 GB + 64 GB) ronda 118-277 tok/s. A 60 tok/s, una respuesta de 500 tokens tarda ~8 s: más rápido de lo que lees.' },
@@ -1548,9 +1501,9 @@ const DECKS = {
       { type:'code',
         title:'Tu primera conversación',
         lines:[
-          {t:'cmd', s:'$ ollama pull llama4:8b'},
-          {t:'ok',  s:'✓ descargado · 4.8 GB · Q4_K_M'},
-          {t:'cmd', s:'$ ollama run llama4:8b'},
+          {t:'cmd', s:'$ strata pull qwen4-35b-a3b'},
+          {t:'ok',  s:'✓ descargado · MoE 35B · solo ~3B activos por token'},
+          {t:'cmd', s:'$ strata serve'},
           {t:'out', s:'› Explícame qué es la cuantización'},
           {t:'ok',  s:'✓ La cuantización comprime los pesos del modelo para que quepa en tu GPU.'},
           {t:'dim', s:'  100% local · 42 ms de latencia · 0.00 €'}
@@ -1622,11 +1575,11 @@ const DECKS = {
       { type:'code',
         title:'Los comandos del día a día',
         lines:[
-          {t:'cmd', s:'$ ollama list'},
-          {t:'out', s:'  llama4:8b   4.8 GB · Q4_K_M · usado hace 2 días'},
-          {t:'cmd', s:'$ ollama pull qwen3:8b'},
-          {t:'ok',  s:'✓ descargado · 5.2 GB · Q4_K_M'},
-          {t:'cmd', s:'$ ollama rm llama4:8b'},
+          {t:'cmd', s:'$ strata list'},
+          {t:'out', s:'  llama4:8b   4.8 GB · usado hace 2 días'},
+          {t:'cmd', s:'$ strata pull qwen4-35b-a3b'},
+          {t:'ok',  s:'✓ descargado · MoE 35B · solo ~3B activos por token'},
+          {t:'cmd', s:'$ strata rm llama4:8b'},
           {t:'dim', s:'  ▸ un modelo = un archivo · la librería tiene miles'}
         ]},
 
@@ -2074,9 +2027,9 @@ const DECKS = {
         title:'Tu plan para este fin de semana',
         lines:[
           {t:'dim', s:'# paso a paso · una hora al día'},
-          {t:'cmd', s:'$ ollama pull qwen3:8b'},
-          {t:'ok',  s:'✓ descargado · 5.2 GB · Q4_K_M'},
-          {t:'cmd', s:'$ ollama run qwen3:8b'},
+          {t:'cmd', s:'$ strata pull qwen4-35b-a3b'},
+          {t:'ok',  s:'✓ descargado · MoE 35B · solo ~3B activos por token'},
+          {t:'cmd', s:'$ strata serve'},
           {t:'out', s:'› primera conversación: local, gratis y tuya'},
           {t:'dim', s:'  ▸ después: tu primer RAG y tu primer agente'}
         ]},
@@ -2146,14 +2099,14 @@ const DECKS_SHORT = {
         title:'El ecosistema de la IA local',
         sub:'Qué es un modelo de lenguaje, de dónde sale y qué puedes ejecutar en tu propio hardware.',
         lines:[
-          {text:'Durante una década, la IA fue una suscripción.'},
+          {text:'Durante mucho tiempo, la IA fue una suscripción.'},
           {text:'Hoy es un archivo que descargas.', grad:true}
         ]},
 
       { type:'bullets',
         title:'¿Qué es un modelo de lenguaje?',
         items:[
-          'Un LLM predice el <b>siguiente fragmento (token)</b> de texto, una y otra vez.',
+          'Un <b>LLM</b> (Large Language Model) predice el <b>siguiente fragmento (token)</b> de texto, una y otra vez.',
           'Se entrena con cantidades masivas de texto: aprende patrones de lenguaje, código y conocimiento.',
           'No busca en internet ni "piensa": <b>genera</b> distribuyendo probabilidades.',
           'En local, esos pesos viven en <b>tu disco</b> y se ejecutan en <b>tu CPU/GPU</b>.'
@@ -2166,14 +2119,15 @@ const DECKS_SHORT = {
           '<b>Strata</b> reparte los expertos entre GPU, RAM y SSD: tu gráfica guarda los "calientes" y la CPU calcula el resto en paralelo. Corre en NVIDIA, AMD, Intel Arc y Apple Silicon.',
           '<b>Basalt</b> (fork de Strata) lleva la velocidad al extremo en GPUs <b>Blackwell</b> (RTX 50): decodificación especulativa, JSON blindado y visión bajo demanda.',
           'Ambos hablan <b>APIs OpenAI y Anthropic en localhost</b>: Claude Code, Codex u OpenCode se conectan sin cambiar de app.'
-        ]},
+        ],
+        note:'<b>Decodificación especulativa</b>: un cabezal rápido propone varios tokens candidatos y el modelo los verifica en una sola pasada; los aciertos se aceptan de golpe y la generación se acelera.' },
 
       { type:'table',
         title:'Velocidades reales: el caso Qwen4',
         head:['En una GPU de 16 GB + 64 GB de RAM','Decode','Con Qwen4-35B-A3B'],
         rows:[
           ['llama.cpp (a pelo)','~35-60 tok/s','Q4 con expertos repartidos en RAM · 5060 Ti llega a ~80 afinando'],
-          ['Strata con MTP','~67-115 tok/s','RTX 5060 Ti: ~112 medido · RX 7800 XT: ~67-76'],
+          ['Strata con MTP (predicción multi-token)','~67-115 tok/s','RTX 5060 Ti: ~112 medido · RX 7800 XT: ~67-76'],
           ['Forks con especulación','~165-175 tok/s','PolyStrata 166 · Ferrite 172 (5060 Ti, con drafter)']
         ],
         note:'Cifras de la comunidad (dic 2026) en configs reales: cambian con la cuantización, el contexto y la RAM. Más VRAM = más expertos calientes: una 3090 (24 GB + 64 GB) ronda 118-277 tok/s. A 60 tok/s, una respuesta de 500 tokens tarda ~8 s: más rápido de lo que lees.' },
