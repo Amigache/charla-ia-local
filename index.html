@@ -1233,11 +1233,11 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- tema claro/oscuro ---------- */
 const root = document.documentElement;
+/* el modo oscuro es el predeterminado (html data-theme="dark");
+   solo se respeta algo guardado si el visitante lo cambió a mano */
 const saved = localStorage.getItem('ia-local-theme');
 if(saved === 'light' || saved === 'dark'){
   root.dataset.theme = saved;
-}else if(matchMedia('(prefers-color-scheme: light)').matches){
-  root.dataset.theme = 'light';
 }
 document.getElementById('themeToggle').addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
