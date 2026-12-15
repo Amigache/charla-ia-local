@@ -533,6 +533,18 @@ h1.hero-title{
   .sp-li-btn{margin-left:0}
 }
 
+/* glosario */
+.glos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.glos-grid{grid-template-columns:1fr}}
+.glos-item{
+  padding:18px 22px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--border);
+  transition:border-color .3s ease,background .45s ease;
+}
+.glos-item:hover{border-color:var(--border-strong)}
+.glos-item dt{font-family:var(--font-display);font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:5px}
+.glos-item dd{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+
 /* footer */
 footer{border-top:1px solid var(--border);padding:34px 0;background:var(--bg-soft);transition:background .45s}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -838,6 +850,7 @@ body.qr-open{overflow:hidden}
       <a href="#temario">Temario</a>
       <a href="#hardware">Hardware</a>
       <a href="#ponente">Ponente</a>
+      <a href="#glosario">Glosario</a>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" id="navQrBtn" aria-label="Mostrar los QR del ponente y del repositorio" title="QRs: LinkedIn y GitHub">
@@ -1101,6 +1114,42 @@ body.qr-open{overflow:hidden}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GLOSARIO ═══════════════ -->
+<section class="section" id="glosario">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="overline">05 · Glosario</div>
+      <h2 class="title">Los términos, en cristiano</h2>
+      <p class="lead">Mini-diccionario con lo que más suena en la IA local: qué es cada cosa, para qué sirve y dónde la vas a usar.</p>
+    </div>
+    <dl class="glos-grid reveal" data-delay="1">
+      <div class="glos-item"><dt>Agente</dt><dd>Programa que usa un LLM para ejecutar tareas en tu máquina: buscar, escribir código, lanzar comandos. Recomendación: empieza en modo solo-lectura y abre despacio.</dd></div>
+      <div class="glos-item"><dt>Alucinación</dt><dd>Cuando el modelo responde algo verosímil pero falso. Apoyarlo en tus propios documentos (RAG) lo reduce, aunque no lo elimina.</dd></div>
+      <div class="glos-item"><dt>API</dt><dd>El conector con el que los programas hablan con un modelo. Strata y Basalt exponen una API compatible con OpenAI en localhost: cualquier app de nube puede apuntarse a tu casa.</dd></div>
+      <div class="glos-item"><dt>Contexto (ventana de contexto)</dt><dd>Cuánto texto puede "leer" el modelo de una vez, medido en tokens. Qwen4-35B-A3B llega a 1M: caben libros enteros.</dd></div>
+      <div class="glos-item"><dt>CPU</dt><dd>El procesador. En IA local complementa a la GPU: Strata permite que la CPU calcule los expertos "fríos" de modelos que no caben enteros en la VRAM.</dd></div>
+      <div class="glos-item"><dt>Decodificación especulativa</dt><dd>Técnica de velocidad: un cabezal rápido propone varios tokens candidatos, el modelo los verifica en una sola pasada y los aciertos se aceptan de golpe.</dd></div>
+      <div class="glos-item"><dt>Embeddings</dt><dd>Representación numérica de un texto que captura su significado: texto parecido, vectores parecidos. La base de la búsqueda semántica en tus documentos (RAG).</dd></div>
+      <div class="glos-item"><dt>Fine-tuning</dt><dd>Entrenar extra un modelo con tus datos para adaptarlo a una tarea, estilo o dominio concreto. Exige más hardware que la simple inferencia.</dd></div>
+      <div class="glos-item"><dt>GGUF</dt><dd>El formato estándar de los modelos locales: un archivo por modelo. llama.cpp, Strata, Basalt o LM Studio hablan este idioma.</dd></div>
+      <div class="glos-item"><dt>GPU</dt><dd>La gráfica: el componente que más acelera la IA. En su VRAM viven los pesos "calientes", los que se usan en cada token.</dd></div>
+      <div class="glos-item"><dt>Hugging Face</dt><dd>La librería pública de referencia de modelos y datasets abiertos: allí descargas los GGUF que usas.</dd></div>
+      <div class="glos-item"><dt>IA local</dt><dd>IA que corre en tu propio equipo: sin nube, sin facturación por token y sin ceder tus datos a nadie.</dd></div>
+      <div class="glos-item"><dt>Inferencia</dt><dd>Ejecutar el modelo para generar una respuesta. Se distingue del entrenamiento, que ocurre antes y es el que produce los pesos.</dd></div>
+      <div class="glos-item"><dt>LLM (Large Language Model)</dt><dd>Modelo entrenado con cantidades masivas de texto que predice el siguiente token, una y otra vez. El "cerebro" de la IA local.</dd></div>
+      <div class="glos-item"><dt>MoE (Mixture of Experts)</dt><dd>Arquitectura con muchos expertos especializados de los que solo se activan unos pocos por token: Qwen4-35B-A3B suma 35B pero usa ~3B por token.</dd></div>
+      <div class="glos-item"><dt>MTP (Multi-Token Prediction)</dt><dd>El cabezal rápido que trae Qwen4 y propone varios tokens candidatos a la vez, alimentando la decodificación especulativa.</dd></div>
+      <div class="glos-item"><dt>Modelo abierto (pesos abiertos)</dt><dd>Modelo cuyos pesos puedes descargar y usar con libertad (licencia como Apache 2.0). Lo contrario de una API de alquiler.</dd></div>
+      <div class="glos-item"><dt>RAM</dt><dd>La memoria del sistema. En IA local es la reserva donde Strata reparte los expertos "fríos": 64 GB abren la puerta a modelos que no caben en una GPU de 16 GB.</dd></div>
+      <div class="glos-item"><dt>RAG (Retrieval-Augmented Generation)</dt><dd>La técnica de buscar en tus documentos y darle al modelo los fragmentos relevantes para que responda basándose en ellos, sin entrenar nada.</dd></div>
+      <div class="glos-item"><dt>Runtime</dt><dd>El motor que carga el modelo y genera los tokens: Ollama, llama.cpp, Strata, Basalt. La interfaz se puede cambiar sin perder ningún modelo.</dd></div>
+      <div class="glos-item"><dt>SSD</dt><dd>El almacenamiento rápido: en IA local hace de depósito "frío" para expertos que casi nunca se activan, dejando el modelo entero al alcance.</dd></div>
+      <div class="glos-item"><dt>Token</dt><dd>El fragmento básico de texto (una palabra o parte de palabra) que el modelo lee y genera. La velocidad se mide en tokens por segundo (tok/s).</dd></div>
+      <div class="glos-item"><dt>VRAM</dt><dd>La memoria de la GPU: marca cuánto del modelo corre "caliente" (rápido) y cuánto se reparte entre RAM y SSD.</dd></div>
+    </dl>
   </div>
 </section>
 
